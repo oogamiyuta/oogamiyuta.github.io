@@ -1,7 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大狼ユタ (oogamiyuta) | VB.NET開発ポートフォリオ</title>
+<meta name="description" content="大狼ユタ (oogamiyuta) のポートフォリオ。VB.NET / .NET 10 / WinForms で作るWindows向けツールの代表作と、GitHubの公開リポジトリ一覧を紹介します。">
+<link rel="canonical" href="https://oogamiyuta.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="大狼ユタ (oogamiyuta)">
+<meta property="og:title" content="大狼ユタ (oogamiyuta) | VB.NET開発ポートフォリオ">
+<meta property="og:description" content="VB.NET / .NET 10 / WinForms で作るWindows向けツールの代表作と、GitHubの公開リポジトリ一覧を紹介します。">
+<meta property="og:url" content="https://oogamiyuta.github.io/">
+<meta property="og:image" content="https://oogamiyuta.github.io/assets/ogp.png">
+<meta property="og:image:alt" content="大狼ユタ (oogamiyuta) VB.NET Windows Tools">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/repos.js" defer></script>
+</head>
 <body>
-<h1>Hello World</h1>
-<p>I'm hosted with GitHub Pages.</p>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <p class="site-name">大狼ユタ <span lang="en">(oogamiyuta)</span></p>
+  <nav aria-label="ページ内メニュー">
+    <ul>
+      <li><a href="#about">自己紹介</a></li>
+      <li><a href="#works">代表作</a></li>
+      <li><a href="#repos">公開リポジトリ一覧</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <section id="about" aria-labelledby="about-heading">
+    <h1 id="about-heading">VB.NETで、日常の面倒を減らすWindowsツールを作っています</h1>
+    <p>大狼ユタ (oogamiyuta) です。VB.NET / .NET 10 / WinForms を中心に、配信・画像処理・バックアップ確認など、毎日の作業を少し楽にするWindows向けツールを開発・公開しています。無料版をGitHubで公開し、必要な人向けに有料版も用意する形で継続的に改善しています。</p>
+    <h2>得意技術</h2>
+    <ul class="tags">
+      <li>VB.NET</li>
+      <li>.NET 10 (LTS)</li>
+      <li>WinForms</li>
+      <li>Windows向け業務・趣味ツール</li>
+      <li>自動化・通知・ファイル処理</li>
+      <li>GitHub / GitHub Pages</li>
+    </ul>
+  </section>
+
+  <section id="works" aria-labelledby="works-heading">
+    <h2 id="works-heading">代表作</h2>
+    <div class="cards">
+      <article class="card">
+        <img src="https://raw.githubusercontent.com/oogamiyuta/VRChat_Screenshot_Discord/main/docs/images/screenshot-ja.png" alt="VRChat_Screenshot_Discord の設定画面" loading="lazy" width="640" height="360">
+        <h3>VRChat_Screenshot_Discord (VSD)</h3>
+        <p>VRChatで撮ったスクリーンショットを、ワールド名と一緒にDiscordへ自動送信するWindowsツールです。日本語・英語・韓国語・中国語のUIに対応しています。</p>
+        <p class="tech">使用技術: VB.NET / .NET 10 / WinForms / Discord Webhook</p>
+        <p><a href="https://github.com/oogamiyuta/VRChat_Screenshot_Discord">GitHubリポジトリを見る</a></p>
+      </article>
+      <article class="card">
+        <img src="assets/card-gazou.svg" alt="画像一括工房のイメージ画像 (画像のリサイズと形式変換)" loading="lazy" width="640" height="320">
+        <h3>画像一括工房 (GazouIkkatsuKoubou)</h3>
+        <p>写真・画像をまとめてリサイズ・形式変換 (PNG / JPEG / WebP) するWindowsツールです。フォルダごとドラッグ&amp;ドロップでき、元画像は上書きしません。</p>
+        <p class="tech">使用技術: VB.NET / .NET 10 / WinForms / SkiaSharp</p>
+        <p><a href="https://github.com/oogamiyuta/GazouIkkatsuKoubou">GitHubリポジトリを見る</a></p>
+      </article>
+      <article class="card">
+        <img src="assets/card-backup.svg" alt="バックアップ見守り工房のイメージ画像 (バックアップ先の見守り)" loading="lazy" width="640" height="320">
+        <h3>バックアップ見守り工房 (BackupWatcher)</h3>
+        <p>バックアップ先フォルダの最終更新日時と空き容量を定期確認し、更新が止まっていたり容量が不足したりしたときに通知するWindowsツールです。</p>
+        <p class="tech">使用技術: VB.NET / .NET 10 / WinForms / トレイ通知</p>
+        <p><a href="https://github.com/oogamiyuta/BackupWatcher">GitHubリポジトリを見る</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="repos" aria-labelledby="repos-heading">
+    <h2 id="repos-heading">公開リポジトリ一覧 (自動更新)</h2>
+    <p>GitHub APIから公開リポジトリの説明・使用言語・更新日を取得して表示します。取得できない場合は<a href="https://github.com/oogamiyuta?tab=repositories">GitHubのリポジトリ一覧</a>をご覧ください。</p>
+    <p id="repo-status" role="status">読み込み中です…</p>
+    <ul id="repo-list" class="repo-list"></ul>
+    <noscript><p>一覧の自動表示にはJavaScriptが必要です。<a href="https://github.com/oogamiyuta?tab=repositories">GitHubのリポジトリ一覧</a>をご覧ください。</p></noscript>
+  </section>
+</main>
+<footer class="site-footer">
+  <p><a href="https://github.com/oogamiyuta">GitHub: oogamiyuta</a></p>
+  <p>プログラムコードはMITライセンス、文章・画像等のコンテンツはCC BY-NC 4.0です。詳しくはリポジトリのLICENSE / LICENSE-CONTENT.mdをご覧ください。</p>
+</footer>
 </body>
 </html>
