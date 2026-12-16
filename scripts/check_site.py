@@ -74,7 +74,7 @@ def local_refs(name):
 
 for name in ["index.html", "404.html", "sitemap.xml", "robots.txt",
              "assets/style.css", "assets/repos.js", "assets/ogp.png",
-             ".github/workflows/link-check.yml"]:
+             "docs/link-check-workflow.yml"]:
     check((ROOT / name).is_file(), f"exists: {name}")
 
 index = parse("index.html")
@@ -125,9 +125,9 @@ check("api.github.com/users/oogamiyuta/repos" in js, "repos.js: uses public GitH
 check(".innerHTML" not in js, "repos.js: no innerHTML (XSS-safe rendering)")
 check("repo.private === false" in js, "repos.js: filters to public repos only")
 
-workflow = (ROOT / ".github/workflows/link-check.yml").read_text(encoding="utf-8")
-check("schedule:" in workflow, "workflow: scheduled link check")
-check("secrets." not in workflow, "workflow: no extra secrets required")
+workflow = (ROOT / "docs/link-check-workflow.yml").read_text(encoding="utf-8")
+check("schedule:" in workflow, "workflow template: scheduled link check")
+check("secrets." not in workflow, "workflow template: no extra secrets required")
 
 if errors:
     print(f"\n{len(errors)} check(s) failed")

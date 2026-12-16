@@ -1,0 +1,38 @@
+# 有効化手順: このファイルを .github/workflows/link-check.yml へ移動してpushしてください。
+# (現在の自動化認証にworkflowスコープがなく、直接追加が403/拒否されるため docs/ に置いています)
+name: Link check
+
+# 公開リポジトリの無料枠で動く定期リンク検査。
+# 追加の秘密情報は不要で、標準のGITHUB_TOKENも使わない(読み取りのみ)。
+on:
+  schedule:
+    # 毎週月曜 03:17 UTC (12:17 JST)
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+  push:
+    paths:
+      - "index.html"
+      - "404.html"
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/link-check.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "404.html"
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/link-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Site self-test (offline)
+        run: python3 scripts/check_site.py
+      - name: Link check (local + external)
+        run: python3 scripts/check_links.py
